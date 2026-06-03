@@ -1,56 +1,48 @@
-# Welcome to your Expo app 👋
+# CamPosAi
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+CamPosAi is a mobile app (Expo) for camera-based human pose detection, matching, and simple scene analysis. It demonstrates real-time pose detection, pose matching against a library of poses, and visualization overlays.
 
-## Get started
+## Quick start
+
+Prerequisites: Node.js (14+), npm, and Expo CLI (optional).
 
 1. Install dependencies
 
-   ```bash
-   npm install
-   ```
+```bash
+npm install
+```
 
-2. Start the app
+2. Start the development server
 
-   ```bash
-   npx expo start
-   ```
+```bash
+npx expo start
+```
 
-In the output, you'll find options to open the app in a
+Use the Expo dev tools to run on an Android emulator, iOS simulator, or a physical device.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Project layout
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+- `app/` – File-based routes and UI screens (camera, gallery, tabs).
+- `src/engine/` – Pose engine and vision integrations (e.g. `geminiVision.ts`, `poseDetection.ts`).
+- `src/components/` – Reusable UI components and helpers.
+- `src/utils/` – Utilities for rendering, keypoint processing, and color analysis.
 
-## Get a fresh project
+## Development notes
 
-When you're ready, run:
+- The main camera + pose logic lives in `src/engine` and the hooks `usePoseDetection` / `usePoseEngine`.
+- Edit screens inside `app/` to change routes or UI. The app uses Expo's router and TypeScript.
+
+## Resetting the starter template
+
+If you need to restore the starter state, run:
 
 ```bash
 npm run reset-project
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
 ## Learn more
 
-To learn more about developing your project with Expo, look at the following resources:
+This project is built with Expo. For general Expo guides and troubleshooting, see the official docs: https://docs.expo.dev
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+---
+If you'd like, I can also add a short usage example, contribution guide, or run/test commands. What should I include next?

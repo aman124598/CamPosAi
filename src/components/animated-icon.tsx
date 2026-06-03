@@ -4,7 +4,19 @@ import { Dimensions, StyleSheet, View } from 'react-native';
 import Animated, { Easing, Keyframe } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 
-const INITIAL_SCALE_FACTOR = Dimensions.get('screen').height / 90;
+const getSafeScreenHeight = () => {
+  if (Dimensions?.get) {
+    return Dimensions.get('screen').height;
+  }
+
+  if (typeof window !== 'undefined') {
+    return window.innerHeight || 0;
+  }
+
+  return 0;
+};
+
+const INITIAL_SCALE_FACTOR = Math.max(1, getSafeScreenHeight() / 90);
 const DURATION = 600;
 
 export function AnimatedSplashOverlay() {

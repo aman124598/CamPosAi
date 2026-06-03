@@ -1,22 +1,35 @@
 {
   "expo": {
-    "name": "CamPosAi",
+    "name": "PoseCraft",
     "slug": "CamPosAi",
     "version": "1.0.0",
+    "newArchEnabled": true,
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "camposai",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "dark",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "icon": "./assets/expo.icon",
+      "supportsTablet": false,
+      "infoPlist": {
+        "NSCameraUsageDescription": "PoseCraft needs access to your camera to overlay creative poses.",
+        "NSPhotoLibraryUsageDescription": "Allow PoseCraft to save captured photos to your library.",
+        "NSPhotoLibraryAddUsageDescription": "Allow PoseCraft to add captured photos to your library."
+      }
     },
     "android": {
+      "package": "com.aman.posecraft",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#0A0E1A",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ],
       "predictiveBackGestureEnabled": false
     },
     "web": {
@@ -28,11 +41,19 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
+          "backgroundColor": "#0A0E1A",
           "android": {
             "image": "./assets/images/splash-icon.png",
-            "imageWidth": 76
+            "imageWidth": 120
           }
+        }
+      ],
+      "expo-asset",
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Allow PoseCraft to save captured photos to your gallery.",
+          "savePhotosPermission": "Allow PoseCraft to save captured photos to your gallery."
         }
       ]
     ],
